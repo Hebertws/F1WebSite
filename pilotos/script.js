@@ -1,38 +1,5 @@
-const teamColors = {
-  McLaren: "#ff8a00", Ferrari: "#f5222d", Mercedes: "#32d4d8", "Red Bull Racing": "#2b5cff",
-  Williams: "#4aa3ff", "Aston Martin": "#26d978", Alpine: "#ff61b6", "Racing Bulls": "#f2f5ff",
-  "Haas F1 Team": "#d9dde5", Audi: "#c9ccd1", Cadillac: "#c49a52",
-};
-
-// Fotos: coloque o arquivo em assets/pilotos/<slug>.jpg (ex.: assets/pilotos/antonelli.jpg).
-// Enquanto não existir, o card mostra as iniciais do piloto.
-// Campos: [slug, nome, número, equipe, país, nascimento (AAAA-MM-DD), cidade, estreia, títulos, biografia, destaques]
-const PILOTS = [
-  ["antonelli", "Kimi Antonelli", 12, "Mercedes", "Itália", "2006-08-25", "Bolonha", 2025, "1", "Nascido em Bolonha, foi escolhido pela Mercedes ainda adolescente e chegou à F1 aos 18 anos. Em 2026, conquistou seu primeiro título mundial e se tornou um dos campeões mais jovens da história da categoria.", ["Campeão mundial 2026", "Academia Mercedes"]],
-  ["hamilton", "Lewis Hamilton", 44, "Ferrari", "Reino Unido", "1985-01-07", "Stevenage", 2007, "7", "Heptacampeão mundial e dono dos maiores recordes da categoria, trocou a Mercedes pela Ferrari em 2025 para viver o sonho de pilotar de vermelho. Referência em leitura de corrida e em dias de chuva.", ["7 títulos", "Recordista de vitórias"]],
-  ["russell", "George Russell", 63, "Mercedes", "Reino Unido", "1998-02-15", "King's Lynn", 2019, "0", "Formado na academia da Mercedes, passou pela Williams antes de se firmar na equipe alemã em 2022. É rápido na classificação, articulado fora do carro e atua como diretor da associação de pilotos (GPDA).", ["Volta lançada", "Voz do paddock"]],
-  ["leclerc", "Charles Leclerc", 16, "Ferrari", "Mônaco", "1997-10-16", "Monte Carlo", 2018, "0", "Cresceu nas ruas de Mônaco e é o grande nome da Ferrari desde 2019. Em 2024 venceu em casa, tirando um peso de anos. Brilha na classificação, com uma volta que poucos igualam.", ["Mestre da pole", "Vitória em Mônaco"]],
-  ["norris", "Lando Norris", 4, "McLaren", "Reino Unido", "1999-11-13", "Bristol", 2019, "1", "Estreou pela McLaren em 2019 e cresceu com a equipe até transformá-la em candidata ao título. Campeão mundial de 2025, é conhecido pelo carisma, pelo humor e pela consistência nas corridas.", ["Campeão 2025", "Fã de e-sports"]],
-  ["piastri", "Oscar Piastri", 81, "McLaren", "Austrália", "2001-04-06", "Melbourne", 2023, "0", "Campeão da F3 e da F2 em anos seguidos, chegou à McLaren em 2023 e logo virou vencedor. Frio e preciso, quase nunca erra, e faz da calma a sua principal arma.", ["Sangue-frio", "Campeão F3 e F2"]],
-  ["verstappen", "Max Verstappen", 1, "Red Bull Racing", "Países Baixos", "1997-09-30", "Hasselt (Bélgica)", 2015, "4", "Estreou aos 17 anos, a idade mais baixa da história, e conquistou quatro títulos seguidos entre 2021 e 2024. Agressivo nas ultrapassagens e implacável na defesa de posição.", ["4 títulos", "Estreante mais jovem"]],
-  ["gasly", "Pierre Gasly", 10, "Alpine", "França", "1996-02-07", "Rouen", 2017, "0", "Venceu o GP da Itália de 2020 pela AlphaTauri, uma das vitórias mais marcantes da década. Desde 2024 lidera o projeto da Alpine com pilotagem consistente.", ["Vitória em Monza", "Líder da Alpine"]],
-  ["hadjar", "Isack Hadjar", 6, "Red Bull Racing", "França", "2004-09-28", "Paris", 2025, "0", "Filho de pai argelino e mãe francesa, estreou em 2025 pela equipe B da Red Bull e subiu ao pódio ainda como novato. Em 2026 foi promovido à equipe principal.", ["Promovido à Red Bull", "Pódio de estreante"]],
-  ["lawson", "Liam Lawson", 30, "Racing Bulls", "Nova Zelândia", "2002-02-11", "Hastings", 2023, "0", "Pupilo da Red Bull, entrou na F1 como substituto em 2023 e impressionou pela rapidez. Passou rapidamente pela equipe principal e hoje é o líder da Racing Bulls.", ["Reserva de luxo", "Combativo"]],
-  ["bearman", "Oliver Bearman", 87, "Haas F1 Team", "Reino Unido", "2005-05-08", "Chelmsford", 2024, "0", "Entrou para a história ao estrear pela Ferrari na Arábia Saudita em 2024, substituindo Sainz com apenas 18 anos, e pontuou logo de cara. Hoje é peça fixa da Haas.", ["Estreia relâmpago", "Academia Ferrari"]],
-  ["camara", "Rafael Câmara", 51, "Haas F1 Team", "Brasil", "2005-05-05", "Recife", 2026, "0", "Piloto da academia da Ferrari e nova aposta brasileira na F1, chega à Haas como reforço de 2026 e soma muita expectativa da torcida do país.", ["Academia Ferrari", "Novo brasileiro na F1"]],
-  ["colapinto", "Franco Colapinto", 43, "Alpine", "Argentina", "2003-05-27", "Pilar", 2024, "0", "Chegou à Williams no meio de 2024 e pontuou nas primeiras corridas, o que causou comoção na Argentina. Assumiu o segundo carro da Alpine e carrega uma torcida apaixonada.", ["Fenômeno argentino", "Torcida gigante"]],
-  ["bortoleto", "Gabriel Bortoleto", 5, "Audi", "Brasil", "2004-10-14", "Osasco", 2025, "0", "Campeão da F3 em 2023 e da F2 em 2024, é o primeiro brasileiro no grid desde Felipe Massa. Chegou em 2025 à Sauber, hoje Audi, e carrega a torcida do país.", ["Campeão F3 e F2", "Orgulho brasileiro"]],
-  ["lindblad", "Arvid Lindblad", 41, "Racing Bulls", "Reino Unido", "2007-08-08", "Londres", 2026, "0", "Um dos pilotos mais jovens da história a chegar ao grid, é fruto do programa da Red Bull e estreou na F1 em 2026. Tem ascendência indiana e já é visto como uma grande promessa britânica.", ["Novato 2026", "Programa Red Bull"]],
-  ["sainz", "Carlos Sainz", 55, "Williams", "Espanha", "1994-09-01", "Madri", 2015, "0", "Filho do bicampeão de rali de mesmo nome, soma quatro vitórias na F1, duas pela Ferrari e outras duas na McLaren e na Ferrari de novo, todas com inteligência de corrida. Desde 2025 é o líder técnico da Williams.", ["4 vitórias", "Cérebro estrategista"]],
-  ["albon", "Alexander Albon", 23, "Williams", "Tailândia", "1996-03-23", "Londres", 2019, "0", "Nascido em Londres, corre sob a bandeira da Tailândia. Reconstruiu a carreira na Williams, onde é o piloto mais experiente da equipe e um dos mais eficientes em resultados.", ["Corre pela Tailândia", "Renascimento"]],
-  ["alonso", "Fernando Alonso", 14, "Aston Martin", "Espanha", "1981-07-29", "Oviedo", 2001, "2", "Bicampeão mundial em 2005 e 2006, é um dos pilotos mais completos da história e segue competitivo depois de mais de duas décadas na F1. Corre na Aston Martin desde 2023.", ["2 títulos", "Veterano lendário"]],
-  ["hulkenberg", "Nico Hulkenberg", 27, "Audi", "Alemanha", "1987-08-19", "Emmerich", 2010, "0", "Venceu as 24 Horas de Le Mans de 2015 e esperou 239 largadas para subir ao pódio na F1, o que fez em Silverstone em 2025. Tido como o piloto mais rápido nas voltas rápidas de classificação.", ["Campeão em Le Mans", "Pódio tardio"]],
-  ["bottas", "Valtteri Bottas", 77, "Cadillac", "Finlândia", "1989-08-28", "Nastola", 2013, "0", "Dez vitórias e cinco temporadas como companheiro de Hamilton na Mercedes. Em 2026 volta ao grid pela estreante Cadillac, como piloto experiente para guiar a equipe nova.", ["10 vitórias", "Líder da Cadillac"]],
-  ["perez", "Sergio Perez", 11, "Cadillac", "México", "1990-01-26", "Guadalajara", 2011, "0", "Seis vezes vencedor, é famoso pelo cuidado com os pneus e por brilhar em circuitos de rua. Depois de passar pela Red Bull, volta em 2026 como o piloto mexicano da Cadillac.", ["6 vitórias", "Gestão de pneus"]],
-  ["stroll", "Lance Stroll", 18, "Aston Martin", "Canadá", "1998-10-29", "Montreal", 2017, "0", "Estreou aos 18 anos e subiu ao pódio ainda em 2017. Fez pole na Turquia em 2020 e costuma ganhar posições nas largadas. Aston Martin é o time de sua família.", ["Pole em 2020", "Mestre das largadas"]],
-].map(([slug, name, number, team, country, born, place, debut, titles, bio, tags]) => ({
-  slug, name, number, team, country, born, place, debut, titles, bio, tags, points: null, wins: null, pos: null,
-}));
+let teamColors;
+let PILOTS = [];
 
 const $ = (id) => document.getElementById(id);
 const norm = (s) => String(s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -65,9 +32,10 @@ function renderCompareWarning() {
   const warning = $("compare-warning");
   let message = "";
   if (standingsLoaded && !standingsAvailable) {
-    message = "Pontos e chance de título estão indisponíveis no momento; os dados locais continuam disponíveis.";
-  } else if (standingsAvailable && calendarLoaded && !remainingSchedule) {
-    message = "Chance de título indisponível: não foi possível carregar o calendário.";
+    message = "Classificação exibida a partir dos dados locais. A chance de título depende da classificação ao vivo.";
+  }
+  if (standingsAvailable && calendarLoaded && !remainingSchedule) {
+    message = [message, "Chance de título indisponível: não foi possível carregar o calendário."].filter(Boolean).join(" ");
   }
   warning.textContent = message;
   warning.hidden = !message;
@@ -98,7 +66,7 @@ function compareRows(a, b) {
 }
 
 function renderTitleChance(pilot, pointsLeader) {
-  if (!remainingSchedule || !Number.isFinite(pilot.points) || pointsLeader === null) return "";
+  if (!standingsAvailable || !remainingSchedule || !Number.isFinite(pilot.points) || pointsLeader === null) return "";
   const isLeader = pilot.points === pointsLeader;
   const eliminated = pointsLeader - pilot.points > remainingSchedule.availablePoints;
   const status = isLeader ? "Líder" : eliminated ? "Eliminado matematicamente" : "Ainda pode ser campeão";
@@ -327,18 +295,18 @@ async function loadStandings() {
     const lists = data.MRData?.StandingsTable?.StandingsLists;
     const list = lists?.[0]?.DriverStandings;
     if (!Array.isArray(list) || !list.length) throw new Error("Classificação indisponível.");
-    let gridPosition = 0;
-    list.forEach((s) => {
-      const fam = norm(s.Driver.familyName);
-      const p = PILOTS.find((x) => norm(x.name).includes(fam));
+    list.forEach((s, index) => {
+      const name = norm(`${s.Driver.givenName} ${s.Driver.familyName}`);
+      const family = norm(s.Driver.familyName);
+      const p = PILOTS.find((pilot) => norm(pilot.name) === name)
+        ?? PILOTS.find((pilot) => family && norm(pilot.name).endsWith(" " + family));
       if (p) {
-        gridPosition += 1;
         const points = Number(s.points);
         const wins = Number(s.wins);
         Object.assign(p, {
-          points: Number.isFinite(points) ? points : null,
-          wins: Number.isFinite(wins) ? wins : null,
-          pos: gridPosition,
+          points: Number.isFinite(points) ? points : p.points,
+          wins: Number.isFinite(wins) ? wins : p.wins,
+          pos: Number(s.position) || index + 1,
         });
       }
     });
@@ -380,14 +348,37 @@ async function loadRemainingSchedule() {
   }
 }
 
-renderHero();
-renderFilters();
-$("pilot-sort").value = sortBy;
-updateSortDirection();
-renderGrid();
-populateCompareSelects();
-renderCompare();
-wireEvents();
-window.lucide?.createIcons();
-loadStandings();
-loadRemainingSchedule();
+async function boot() {
+  const count = $("pilot-count");
+  count.textContent = "Carregando pilotos…";
+  try {
+    const response = await fetch("../dados/db.json");
+    if (!response.ok) throw new Error(`HTTP ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data.drivers) || !data.teamColors) {
+      throw new Error("Faltam os dados de pilotos ou as cores das equipes.");
+    }
+    teamColors = data.teamColors;
+    PILOTS = data.drivers
+      .map((driver, index) => ({ ...driver, pos: index + 1 }))
+      .filter((driver) => driver.slug);
+    if (!PILOTS.length) throw new Error("O JSON precisa incluir os perfis completos dos pilotos.");
+  } catch (error) {
+    count.textContent = "Não foi possível carregar os pilotos. Confira o arquivo dados/db.json.";
+    console.error("Pilotos: falha ao carregar o catálogo local.", error);
+    return;
+  }
+
+  renderHero();
+  renderFilters();
+  $("pilot-sort").value = sortBy;
+  updateSortDirection();
+  renderGrid();
+  populateCompareSelects();
+  renderCompare();
+  wireEvents();
+  window.lucide?.createIcons();
+  await Promise.all([loadStandings(), loadRemainingSchedule()]);
+}
+
+boot();

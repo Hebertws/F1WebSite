@@ -176,53 +176,80 @@
         </div>
         <div class="guide-grid" id="guide-grid"></div>
 
-        <div class="tires-layout embedded-tires" id="guia-pneus">
-          <article class="tires-intro feature-panel">
-            <div class="panel-kicker">Estratégia na prática</div>
-            <h3>Guia de pneus para iniciantes</h3>
-            <p id="tires-intro-copy"></p>
-            <ul class="tires-facts" id="tires-facts"></ul>
-          </article>
+        <div class="pit-carousel" id="pit-carousel">
+          <div class="pit-toolbar" hidden>
+            <div class="pit-tabs" role="tablist" aria-label="Guias de Fórmula 1">
+              <button type="button" role="tab" id="tab-pneus" aria-controls="guia-pneus">
+                <span class="pit-signal" aria-hidden="true"></span>Pneus
+              </button>
+              <button type="button" role="tab" id="tab-setores" aria-controls="guia-setores">
+                <span class="pit-signal" aria-hidden="true"></span>Termos do ao vivo
+              </button>
+              <button type="button" role="tab" id="tab-penalidades" aria-controls="guia-penalidades">
+                <span class="pit-signal" aria-hidden="true"></span>Penalidades
+              </button>
+            </div>
+            <div class="pit-nav">
+              <button type="button" data-step="-1" aria-label="Guia anterior">←</button>
+              <span class="pit-position" aria-live="polite"></span>
+              <button type="button" data-step="1" aria-label="Próximo guia">→</button>
+            </div>
+          </div>
+          <div class="pit-viewport">
+            <div class="tires-layout" id="guia-pneus">
+              <article class="tires-intro feature-panel">
+                <div class="panel-kicker">Estratégia na prática</div>
+                <h3>Guia de pneus para iniciantes</h3>
+                <p id="tires-intro-copy"></p>
+                <ul class="tires-facts" id="tires-facts"></ul>
+              </article>
 
-          <div class="tire-compound-grid" id="tire-compound-grid"></div>
+              <div class="tire-compound-grid" id="tire-compound-grid"></div>
 
-          <article class="tires-wet feature-panel">
-            <div class="panel-kicker">Chuva</div>
-            <h3>Pneus para pista molhada</h3>
-            <div class="tire-wet-grid" id="tire-wet-grid"></div>
-          </article>
+              <article class="tires-wet feature-panel">
+                <div class="panel-kicker">Chuva</div>
+                <h3>Pneus para pista molhada</h3>
+                <div class="tire-wet-grid" id="tire-wet-grid"></div>
+              </article>
 
-          <div class="tire-tips-grid" id="tire-tips-grid"></div>
-        </div>
+              <div class="tire-tips-grid" id="tire-tips-grid"></div>
+            </div>
 
-        <div class="sectors-layout" id="guia-setores">
-          <article class="sectors-intro feature-panel">
-            <div class="panel-kicker">Leitura de volta</div>
-            <h3>Cores de setor</h3>
-            <p>
-              A pista é dividida em três setores. Ao lado do tempo de cada
-              piloto, a transmissão mostra uma caixinha colorida por setor —
-              essa cor muda a cada passagem e ajuda a entender, em tempo real,
-              quem está melhorando ou batendo recordes.
-            </p>
-            <div class="sector-timing-demo" id="sector-timing-demo"></div>
-          </article>
+            <div class="sectors-layout" id="guia-setores">
+              <article class="sectors-intro feature-panel">
+                <div class="panel-kicker">Leitura de volta</div>
+                <h3>Termos do ao vivo</h3>
+                <p>
+                  A pista é dividida em três setores. Ao lado do tempo de cada
+                  piloto, a transmissão mostra uma caixinha colorida por setor —
+                  essa cor muda a cada passagem e ajuda a entender, em tempo real,
+                  quem está melhorando ou batendo recordes.
+                </p>
+                <div class="sector-timing-demo" id="sector-timing-demo"></div>
+              </article>
 
-          <div class="sector-color-grid" id="sector-color-grid"></div>
-        </div>
+              <div class="sector-color-grid" id="sector-color-grid"></div>
+              <dl class="broadcast-terms">
+                <div><dt>Interval</dt><dd>Diferença de tempo para o piloto imediatamente à frente.</dd></div>
+                <div><dt>Gap to leader</dt><dd>Diferença de tempo para o líder da corrida.</dd></div>
+                <div><dt>SC / VSC</dt><dd>Safety Car ou Virtual Safety Car. Indicam que a corrida foi neutralizada.</dd></div>
+              </dl>
+            </div>
 
-        <div class="penalties-layout" id="guia-penalidades">
-          <article class="penalties-intro feature-panel">
-            <div class="panel-kicker">Direção de prova</div>
-            <h3>Penalidades</h3>
-            <p>
-              Cada infração tem um peso diferente. Algumas custam só segundos,
-              outras derrubam posições no grid — e há um sistema de pontos
-              na superlicença que pode até tirar um piloto de uma corrida.
-            </p>
-          </article>
+            <div class="penalties-layout" id="guia-penalidades">
+              <article class="penalties-intro feature-panel">
+                <div class="panel-kicker">Direção de prova</div>
+                <h3>Penalidades</h3>
+                <p>
+                  Cada infração tem um peso diferente. Algumas custam só segundos,
+                  outras derrubam posições no grid — e há um sistema de pontos
+                  na superlicença que pode até tirar um piloto de uma corrida.
+                </p>
+              </article>
 
-          <div class="penalty-grid" id="penalty-grid"></div>
+              <div class="penalty-grid" id="penalty-grid"></div>
+            </div>
+          </div>
         </div>
       </section>
 

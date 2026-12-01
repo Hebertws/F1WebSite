@@ -926,12 +926,6 @@ td:last-child {
   color: var(--text);
 }
 
-.embedded-tires {
-  margin-top: 28px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-
 .tires-layout {
   max-width: 1120px;
   margin: 0 auto;
@@ -987,23 +981,10 @@ td:last-child {
 .tire-compound-grid {
   grid-column: span 3;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
 }
 
-.tire-card {
-  display: grid;
-  grid-template-columns: 92px 1fr;
-  gap: 18px;
-  align-items: center;
-  padding: 20px;
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  background: var(--surface);
-}
-
 .tire-card-body p:last-child {
-  margin: 12px 0 0;
   color: var(--muted);
   font-size: 0.94rem;
   line-height: 1.6;
@@ -1103,6 +1084,94 @@ td:last-child {
   font-weight: 900;
   letter-spacing: 0.04em;
   text-transform: uppercase;
+}
+
+/* Cards de compostos secos */
+.tire-compound-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+
+.tire-compound-grid .tire-card {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-rows: auto auto auto 1fr;
+  align-items: start;
+  justify-items: stretch;
+  gap: 0 12px;
+  padding: clamp(14px, 2vw, 22px);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--tire-color);
+  border-radius: var(--radius);
+  background:
+    radial-gradient(ellipse at top left,
+      color-mix(in srgb, var(--tire-color) 12%, transparent), transparent 65%),
+    var(--surface);
+  transition: border-color 180ms ease, box-shadow 180ms ease;
+}
+
+.tire-compound-grid .tire-card:hover {
+  border-color: color-mix(in srgb, var(--tire-color) 65%, var(--line));
+  box-shadow: 0 8px 24px color-mix(in srgb, var(--tire-color) 10%, transparent);
+}
+
+.tire-compound-grid .tire-card-body {
+  display: contents;
+}
+
+.tire-compound-grid .tire-visual {
+  grid-column: 1;
+  grid-row: 1 / 3;
+  align-self: center;
+  width: 64px;
+  height: 64px;
+}
+
+.tire-compound-grid .tire-card-head {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: end;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 6px 10px;
+}
+
+.tire-compound-grid .tire-name-en {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+}
+
+.tire-compound-grid .tire-meta {
+  grid-column: 1 / -1;
+  grid-row: 3;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 120px), 1fr));
+  gap: 10px;
+  margin: 16px 0 0;
+}
+
+.tire-compound-grid .tire-meta > div {
+  padding: 9px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.22);
+}
+
+.tire-compound-grid .tire-meta dd {
+  font-size: 0.92rem;
+  line-height: 1.35;
+  overflow-wrap: normal;
+}
+
+.tire-compound-grid .tire-card-body p:last-child {
+  grid-column: 1 / -1;
+  grid-row: 4;
+  margin-top: 14px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tire-compound-grid .tire-card {
+    transition: none;
+  }
 }
 
 .tires-wet {
@@ -1779,7 +1848,6 @@ td:last-child {
   .guide-grid,
   .calendar-list,
   .driver-grid,
-  .tire-compound-grid,
   .tire-tips-grid,
   .sector-color-grid,
   .penalty-grid {
@@ -1893,7 +1961,6 @@ td:last-child {
   .driver-grid,
   .calendar-list,
   .ticket-grid,
-  .tire-compound-grid,
   .tire-wet-grid,
   .tire-tips-grid,
   .tires-layout,
@@ -1904,7 +1971,6 @@ td:last-child {
     grid-template-columns: 1fr;
   }
 
-  .tire-card,
   .sector-card {
     grid-template-columns: 1fr;
     justify-items: start;
@@ -2095,4 +2161,163 @@ td:last-child {
   .track-modal-stats {
     grid-template-columns: 1fr;
   }
+}
+
+.pit-carousel {
+  max-width: 1120px;
+  margin: 32px auto 0;
+}
+
+.pit-toolbar:not([hidden]) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px;
+  background: linear-gradient(115deg, #22252d, #111318 68%);
+  border: 1px solid var(--line);
+  border-radius: var(--radius) var(--radius) 0 0;
+}
+
+.pit-tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  flex: 1 1 420px;
+  gap: 6px;
+}
+
+.pit-tabs button,
+.pit-nav button {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--soft);
+  cursor: pointer;
+  min-height: 44px;
+  border-radius: 4px;
+  transition: background-color 180ms, color 180ms, border-color 180ms;
+}
+
+.pit-tabs button {
+  --pit-accent: var(--yellow);
+  position: relative;
+  padding: 8px 4px;
+  font-family: "Barlow Condensed", sans-serif;
+  font-size: clamp(0.95rem, 2.4vw, 1.2rem);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.05;
+}
+
+.pit-tabs button:nth-child(2) { --pit-accent: var(--purple); }
+.pit-tabs button:nth-child(3) { --pit-accent: #ff5962; }
+
+.pit-tabs button[aria-selected="true"] {
+  border-color: color-mix(in srgb, var(--pit-accent) 48%, transparent);
+  background: color-mix(in srgb, var(--pit-accent) 13%, var(--surface));
+  color: var(--text);
+}
+
+.pit-signal {
+  display: block;
+  width: 24px;
+  height: 3px;
+  margin: 0 auto 6px;
+  transform: skewX(-24deg);
+  background: var(--pit-accent);
+  opacity: 0.55;
+  transition: opacity 180ms, width 240ms, box-shadow 240ms;
+}
+
+[aria-selected="true"] .pit-signal {
+  width: 42px;
+  opacity: 1;
+  box-shadow: 0 0 10px var(--pit-accent);
+}
+
+.pit-nav {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  margin-left: auto;
+}
+
+.pit-nav button {
+  min-width: 44px;
+  border-color: var(--line);
+  font-size: 1.25rem;
+}
+
+.pit-tabs button:hover,
+.pit-nav button:hover { background-color: var(--surface-2); }
+
+.pit-toolbar button:focus-visible {
+  outline: 2px solid var(--text);
+  outline-offset: 2px;
+}
+
+.pit-position {
+  color: var(--soft);
+  font-size: 0.75rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.pit-carousel.is-ready .pit-viewport {
+  overflow: hidden;
+  touch-action: pan-y pinch-zoom;
+  padding: clamp(8px, 2vw, 20px);
+  border: 1px solid var(--line);
+  border-top: 2px solid var(--pit-accent);
+  border-radius: 0 0 var(--radius) var(--radius);
+  background: radial-gradient(ellipse at top right,
+    color-mix(in srgb, var(--pit-accent) 11%, transparent), transparent 65%),
+    var(--bg);
+  transition: border-color 220ms;
+}
+
+.pit-carousel.is-ready [role="tabpanel"] {
+  margin: 0;
+  animation: pit-panel-in 360ms cubic-bezier(0.2, 0.7, 0.25, 1) both;
+}
+
+.pit-carousel [role="tabpanel"][hidden] { display: none; }
+
+@keyframes pit-panel-in {
+  from { opacity: 0; transform: translateX(var(--pit-offset)); }
+  to { opacity: 1; transform: translateX(0); }
+}
+
+.broadcast-terms {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 210px), 1fr));
+  gap: 12px;
+  margin: 0;
+}
+
+.broadcast-terms > div {
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.broadcast-terms dt {
+  color: var(--purple);
+  font-weight: 700;
+}
+
+.broadcast-terms dd {
+  margin: 6px 0 0;
+  color: var(--soft);
+  line-height: 1.55;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pit-carousel.is-ready [role="tabpanel"] { animation: none; }
+  .pit-carousel * { transition: none; }
+}
+
+.pit-carousel [id^="guia-"] {
+  scroll-margin-top: 100px;
 }
